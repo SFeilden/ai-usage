@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+LocalSigning.xcconfig
+*.xcuserstate
+*.p12
+*.pem
+*.key
+*.provisionprofile
+*.mobileprovision
+*.log
+*.zip
+.env*
+__pycache__/

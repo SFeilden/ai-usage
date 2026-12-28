@@ -1,0 +1,15 @@
+name: Mac checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: swift test
+      - run: ./scripts/build.sh --unsigned
+      - name: Check tracked files
+        run: ./scripts/privacy.sh
