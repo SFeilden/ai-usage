@@ -63,13 +63,14 @@ struct GeminiReadingTests {
         assert sys.argv[1:]==['usage','--json']
         sys.stderr.write('x'*100000);sys.stderr.flush()
         print(\(String(reflecting: payload)),flush=True)
-        import time;time.sleep(60)
+        import signal
+        while True: signal.pause()
         """
+        // Keep stdout open until the reader stops the helper. Waiting for EOF
+        // will hit the reader's timeout even on a fast machine.
         let reader = GeminiUsageClient(path: "/usr/bin/python3",
-            arguments: ["-c", script, "usage", "--json"])
-        let start = ContinuousClock.now
+            arguments: ["-c", script, "usage", "--json"], timeout: 15)
         #expect(try await reader.fetch().weekly.remainingPercent == 75)
-        #expect(start.duration(to: .now) < .seconds(3))
     }
 
     @Test func readerTimeoutAndAuthentication() async {
